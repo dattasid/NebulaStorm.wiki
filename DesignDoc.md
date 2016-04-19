@@ -38,3 +38,33 @@ Each player starts the game with a unit called a Hero.
 
 1. The game will use integers for all purposes.
 1. The game will not use fractions for any reason, like health, attack, damage dealt, mana cost etc.
+
+<style>
+ol {
+  list-style-type: none;
+  counter-reset: item;
+  margin: 0;
+  padding: 0;
+}
+
+ol > li {
+  display: table;
+  counter-increment: item;
+  margin-bottom: 0.6em;
+}
+
+ol > li:before {
+  content: counters(item, ".") ". ";
+  display: table-cell;
+  padding-right: 0.6em;    
+}
+
+li ol > li {
+  margin: 0;
+}
+
+li ol > li:before {
+  content: counters(item, ".") " ";
+}
+
+</style>
