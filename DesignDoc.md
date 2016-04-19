@@ -1,6 +1,6 @@
 # Introduction
 
-** This is a draft document and contains many errors! **
+**This is a draft document and contains many errors!**
 
 This is the design document for Nebula Storm, a card game involving playing minions and spells that interact with each other in complex ways.
 
@@ -59,8 +59,16 @@ The hero has the following attributes: health, hero power.
   1. A hero starts with an attack value of zero (unless superceded by hero design).
   1. A hero cannot fight a minion, or the enemy hero, while his attack value is zero.
   1. A hero can gain temporary attack values via effects and abilities.
+  1. If a hero has a attack value, s/he can attack either a minion or the enemy hero once per turn.
+    1. How many times a hero can attack per turn can be overridden by effects.
   1. Suggestion: A hero should not start with, or be granted by a spell or ability, a permanent amount of attack value.
+1. Deck restrictions
+  1. The cards that can be put into a deck are restricted based on the hero chosen.
+  1. (Proposal) Each Hero has a race and a class. Some cards can be put in the deck only for a certain hero, some only for a certain race, some only for a certain class etc.
 
+# Cards
+1. Every Hero, Minion, Hero power, Spell, Ability and Enchantment must be represented as a card. This includes token enchantments and minions that come into play as an effect and cannot be included in a deck.
+  1. The main purpose for making everything a card is for organising.
 # Numbers
 
 1. The game will use integers for all purposes.
