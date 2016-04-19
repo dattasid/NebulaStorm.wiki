@@ -32,7 +32,10 @@ An usual game will be between 2 players. They will usually be 2 clients connecte
 
 Each player starts the game with a unit called a Hero. The hero represents the player in the game. When the hero dies, the corresponding player loses the game (detailed rules follow).
 
-1. The hero has a certain amount of 
+The hero has the following attributes: health, hero power.
+
+1. Health
+  1. Every hero has a base amount of health. This may vary from hero to hero. The default health for a 
 
 # Numbers
 
