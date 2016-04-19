@@ -1,5 +1,7 @@
 # Introduction
 
+** This is a draft document and contains many errors! **
+
 This is the design document for Nebula Storm, a card game involving playing minions and spells that interact with each other in complex ways.
 
 The game will be a online game running on a server. Users will use a browser based UI ( or other UIs) to connect to the server and play the game. The protocol is currently planned to be http.
@@ -35,12 +37,35 @@ Each player starts the game with a unit called a Hero. The hero represents the p
 The hero has the following attributes: health, hero power.
 
 1. Health
-  1. Every hero has a base amount of health. This may vary from hero to hero. The default health for a 
+  1. Every hero has a base amount of health. This may vary based which hero it is. The default health for a hero, when no specified otherwise, is 30.
+    1. [Under discussion]Specific game modes may modify the base health of heroes, usually be a percentage.
+  1. The hero starts teh game with this base amount of health.
+  1. The hero loses health when taking damage, can be healed to gain health.
+  1. The hero may no be healed to a value more than the base health that he started the game with.
+  1. If the hero health goes equal to or below zero, the player loses the game during the next death calculation phase.
+  1. If both heroes have less or equal to zero health during a death calculation stage, the game ends in a draw.
+1. Hero power
+  1. A hero may have one or more spells called hero powers.
+  1. A hero may only cast one hero power, once, every turn.
+    1. This may get overridden by card effects, each card will specify exactly how.
+  1. The hero power spell is put in the graveyard by casting it. It is/They are always available every turn.
+  1. Hero powers are not considered spells. Any effects triggered by spells are not triggered by hero powers.
+  1. Effects can specifically be triggered by hero powers.
+  1. Hero powers need not always be an castable ability. It can also be a passive effect like an enchant.
+  1. Suggestions:
+    1. Hero powers should be underpowered for the mana cost since they provide a card advantage by using them instead of cards.
+	1. Hero powers should cost a low amount of mana so that they can be cast in early game too.
+1. Attacking
+  1. A hero starts with an attack value of zero (unless superceded by hero design).
+  1. A hero cannot fight a minion, or the enemy hero, while his attack value is zero.
+  1. A hero can gain temporary attack values via effects and abilities.
+  1. Suggestion: A hero should not start with, or be granted by a spell or ability, a permanent amount of attack value.
 
 # Numbers
 
 1. The game will use integers for all purposes.
 1. The game will not use fractions for any reason, like health, attack, damage dealt, mana cost etc.
+1. If certain calculations would lead to fractions, it will rounded up or down or to the nearest integer, as specified by the context.
 
 <style>
 ol {
