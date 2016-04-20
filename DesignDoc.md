@@ -75,6 +75,11 @@ The hero has the following attributes: health, hero power.
 1. The game will not use fractions for any reason, like health, attack, damage dealt, mana cost etc.
 1. If certain calculations would lead to fractions, it will rounded up or down or to the nearest integer, as specified by the context.
 
+
+Notes include later
+
+A spell may affect other objects than the player declared target of the spell. This is the effect of the spell text. Example: Deal 4 damage to target and 1 damage to all other minions of type X.
+
 <style>
 ol {
   list-style-type: none;
