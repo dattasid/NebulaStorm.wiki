@@ -96,6 +96,10 @@ Example: A permanent's ability reads, "Whenever you have no cards in hand, draw 
 
 604. Handling Static Abilities
  
+ TODO : transform
+ 
+ spell copies may or may not trigger effects based on it says "cast"
+ 
 </style>
 
 <style>
