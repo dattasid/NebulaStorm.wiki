@@ -60,9 +60,9 @@ The hero has the following attributes: health, hero power.
   1. Hero powers need not always be an castable ability. It can also be a passive effect like an enchant.
   1. Suggestions:
     1. Hero powers should be underpowered for the mana cost since they provide a card advantage by using them instead of cards.
-	1. Hero powers should cost a low amount of mana so that they can be cast in early game too.
+    1. Hero powers should cost a low amount of mana so that they can be cast in early game too.
 1. Attacking
-  1. A hero starts with an attack value of zero (unless superceded by hero design).( See [Fight](# Fight])
+  1. A hero starts with an attack value of zero (unless superceded by hero design).( See [Fight](# Fight)  )
   1. A hero cannot fight a minion, or the enemy hero, while his attack value is zero.
   1. A hero can gain temporary attack values via effects and abilities.
   1. If a hero has a attack value, s/he can attack either a minion or the enemy hero once per turn.
@@ -83,7 +83,15 @@ The hero has the following attributes: health, hero power.
 1. A player can only initiate a fight between one of his minions, with one of his enemy's minions.
   1. This may be subject to additional rules. See Defender.
 1. Fights have the following steps.
-  1. PREPARE_FIGHT: At this stage, Attacker and defender has been declared. Whether the attack succeeds or not
+  1. The attacker is Exhausted. This does not matter for the Inactive Player since all his minions become Restored at the start of his turn.
+  1. PREPARE_FIGHT: At this stage, Attacker and defender has been declared. At triggers that target PREPARE_FIGHT are queued in order of play.
+    1. The cards that target PREPARE_FIGHT should use the wording in their card text: "Whenever a creature _would_ fight"
+    1. Or "Whenever a creature _would_ attack"
+    1. Or "Whenever a creature _would_ be attacked"
+    1. The triggers can choose to change the attacker, defender, or their modify stats/enchantments.
+  1. A Cleanup step happens here. Dead creatures are removed as part of that step.
+  1. If either the attacker or the defender is no longer on the field, the attack event is cancelled.
+  1. The minions will deal damage 
 
 # Numbers
 
