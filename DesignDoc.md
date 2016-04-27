@@ -6,6 +6,12 @@ This is the design document for Nebula Storm, a card game involving playing mini
 
 The game will be a online game running on a server. Users will use a browser based UI ( or other UIs) to connect to the server and play the game. The protocol is currently planned to be http.
 
+1. The game fast format.
+  1. The players take turns making moves.
+  1. Only the player whose turn it is is allowed to take actions.
+    1. This allows faster turns.
+  1. Each player gets a certain amount of time to take all of his actions every turn.
+  
 # Players
 
 An usual game will be between 2 players. They will usually be 2 clients connected to the game.
@@ -56,7 +62,7 @@ The hero has the following attributes: health, hero power.
     1. Hero powers should be underpowered for the mana cost since they provide a card advantage by using them instead of cards.
 	1. Hero powers should cost a low amount of mana so that they can be cast in early game too.
 1. Attacking
-  1. A hero starts with an attack value of zero (unless superceded by hero design).
+  1. A hero starts with an attack value of zero (unless superceded by hero design).( See [Fight](# Fight])
   1. A hero cannot fight a minion, or the enemy hero, while his attack value is zero.
   1. A hero can gain temporary attack values via effects and abilities.
   1. If a hero has a attack value, s/he can attack either a minion or the enemy hero once per turn.
@@ -68,7 +74,17 @@ The hero has the following attributes: health, hero power.
 
 # Cards
 1. Every Hero, Minion, Hero power, Spell, Ability and Enchantment must be represented as a card. This includes token enchantments and minions that come into play as an effect and cannot be included in a deck.
-  1. The main purpose for making everything a card is for organising.
+  1. The main purpose for making everything a card is for organizing.
+
+# Fight
+1. Only the player whose turn it is can initiate fight action.
+1. A spell may force a fight between two minions.
+1. A fight always always involves exactly 2 minions.
+1. A player can only initiate a fight between one of his minions, with one of his enemy's minions.
+  1. This may be subject to additional rules. See Defender.
+1. Fights have the following steps.
+  1. PREPARE_FIGHT: At this stage, Attacker and defender has been declared. Whether the attack succeeds or not
+
 # Numbers
 
 1. The game will use integers for all purposes.
