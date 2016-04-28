@@ -83,15 +83,41 @@ The hero has the following attributes: health, hero power.
 1. A player can only initiate a fight between one of his minions, with one of his enemy's minions.
   1. This may be subject to additional rules. See Defender.
 1. Fights have the following steps.
-  1. The attacker is Exhausted. This does not matter for the Inactive Player since all his minions become Restored at the start of his turn.
   1. PREPARE_FIGHT: At this stage, Attacker and defender has been declared. At triggers that target PREPARE_FIGHT are queued in order of play.
     1. The cards that target PREPARE_FIGHT should use the wording in their card text: "Whenever a creature _would_ fight"
     1. Or "Whenever a creature _would_ attack"
     1. Or "Whenever a creature _would_ be attacked"
     1. The triggers can choose to change the attacker, defender, or their modify stats/enchantments.
   1. A Cleanup step happens here. Dead creatures are removed as part of that step.
-  1. If either the attacker or the defender is no longer on the field, the attack event is cancelled.
-  1. The minions will deal damage 
+  1. If either the attacker or the defender is no longer on the field, the fight event is aborted. The FIGHT_CLEANUP step still happens.
+  1. If the attacker has 0 attack power, the fight event is aborted.
+  1. FIGHT: The minions will deal damage equal to their attack power to each other. The damage is dealt to both siamltaneously. The attacker deals damage first as far as damage triggers are concerned.
+    1. Damage event is queued up and resolved as per the [Damage](#Damage) specifications.
+  1. A Cleanup step happens here. Dead creatures are removed as part of that step.
+  1. There is no AFTER_FIGHT triggers. Damage triggers can choose to trigger only on fight damage.
+  1. FIGHT_CLEANUP:
+    1. The attacker is Exhausted. This does not matter for the Inactive Player since all his minions become Restored at the start of his turn.
+    1. If the attacker was a hero, he is exhaused. His weapon loses 1 durability, and is destroyed when it reaches 0 durability with associated effects. For heroes, exhaustion is separate for hero ability and attacking, if hero has not cast his ability he can still do so after attacking.
+    
+# Damage
+1. Damage to multiple characters can be dealt in a single event.
+1. AOE damage events should queue up the damage receivers in play order.
+1. Damage is dealt in the following step.
+  1. Damage to one or multiple characters is queued.
+  1. PRE_DAMAGE : Pre damage triggers are triggered, in minion queue order, in play order.
+    1. Example: Minion1 and minion2 are being dealt damage in that order, and trigger1 and trigger2 both trigger on damage. Trigger1 was played first. The order of triggers will be: Trigger1 on minion1, Trigger2 on minion1, Trigger1 on minion2, Trigger2 on minion2. This is true even if minion2 was played first, because in the ordering it is placed first.
+    1. PRE_DAMAGE allows triggers to change the amount of damage, or to change targets.
+  1. DAMAGE : Current life of all queued minions is reduced by the queued amount.
+  1. POST_DAMAGE: Post damage triggers are fired. Their order is decided in the same way as before, chacaters in queued order, triggers in play order.
+    1. Note: It is not possible for POST_DAMAGE triggers to change the event, as the damage has already been dealt.
+  1. A cleanup step will usally follow.
+  1. Note: A damage value of 0 will be ignored and no triggers will fire.
+  
+# Heal
+1. Heal is exactly similar to damage, except characters gain health rather than lose health.
+1. PRE_HEAL, HEAL, POST_HEAL
+
+# Death
 
 # Numbers
 
