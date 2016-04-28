@@ -105,7 +105,7 @@ The hero has the following attributes: health, hero power.
 1. Damage is dealt in the following step.
   1. Damage to one or multiple characters is queued.
   1. PRE_DAMAGE : Pre damage triggers are triggered, in minion queue order, in play order.
-    1. Example: Minion1 and minion2 are being dealt damage in that order, and trigger1 and trigger2 both trigger on damage. Trigger1 was played first. The order of triggers will be: Trigger1 on minion1, Trigger2 on minion1, Trigger1 on minion2, Trigger2 on minion2. This is true even if minion2 was played first, because in the ordering it is placed first.
+    1. Example: Minion1 and minion2 are being dealt damage in that order, and trigger1 and trigger2 both trigger on damage. Trigger1 was played first. The order of triggers will be: Trigger1 on minion1, Trigger2 on minion1, Trigger1 on minion2, Trigger2 on minion2. This is true even if minion2 was played first, because in the ordering in the damage event minion1 is placed first.
     1. PRE_DAMAGE allows triggers to change the amount of damage, or to change targets.
   1. DAMAGE : Current life of all queued minions is reduced by the queued amount.
   1. POST_DAMAGE: Post damage triggers are fired. Their order is decided in the same way as before, chacaters in queued order, triggers in play order.
